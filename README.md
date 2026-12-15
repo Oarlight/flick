@@ -1,48 +1,50 @@
-# Flick
+<h1 align="center">Flick</h1>
+<p align="center"><strong>Press a mouse button. Your Mac shortcuts appear at the pointer.</strong></p>
+<p align="center">
+  <a href="https://github.com/Oarlight/flick/releases/latest">Download for Mac</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/guide.md">Build &amp; permissions</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-[简体中文](README.zh-CN.md) · [MIT](LICENSE)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.png">
+    <img src="docs/panel.png" width="302" alt="General panel with time, QR scanning and plain-text paste in the bottom row">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panel-finder-dark.png">
+    <img src="docs/panel-finder.png" width="302" alt="Finder panel with Copy Path, Open in Terminal and New Text File below the same global actions">
+  </picture>
+</p>
+<p align="center"><em>Switch from a browser to Finder. Screenshot stays put. Copy Path appears below.</em></p>
 
-<p><img src="docs/panel.png" alt="Flick" width="302"></p>
+## One button, different jobs
 
-A native action panel for Apple silicon Macs running macOS 14 or later. Press a mouse button to open Flick at the pointer. Your global actions stay in place while the lower grid follows the app you're using.
+Copy a paragraph from a web page. In your chat app, press your mouse’s side button and choose **Paste as Plain Text** (无格式粘贴). The words land in the conversation without the original fonts or colors.
 
-Built with SwiftUI and AppKit. No third-party runtime dependencies. The interface is currently in Simplified Chinese.
+Now select a file in Finder and press the same button. **Copy Path** (复制路径) is right there. So is **Open in Terminal** (终端打开) for the current folder.
 
-## Try it
+Keep everyday actions in the top grid. Give each app its own lower grid, or let it use the shared one. Drag actions where you want them and leave gaps wherever you like.
 
-1. Open **触发方式** in settings to choose a mouse button or keyboard shortcut. Allow Flick in **System Settings → Privacy & Security → Accessibility** for global input.
-2. Open the panel. Click an action, or hold **⌥** to see position keys. Drag to an empty slot to move, or onto another action to swap. Press **Esc** before dropping to cancel.
-3. Press **Space**, type `jt` to find **截图** (screenshot), and use **↑/↓** to select a result. **Return** runs it. **Esc** returns to the grid, then closes it.
-4. In **动作库**, create a sequence of steps or bind a global hotkey. **预览面板** lets you explore the layout without running actions.
+## Get started
 
-Actions can launch apps, send keystrokes, paste text, run scripts or Shortcuts, recognize text and QR codes, and switch audio devices. The Finder page includes actions for copying paths and opening Terminal in the current folder.
+**Apple silicon · macOS 14 or later · Simplified Chinese interface**
 
-## Build from source
+1. [Download the ZIP](https://github.com/Oarlight/flick/releases/latest), unzip it and move Flick to Applications. Launch it and look for the lightning bolt in the menu bar.
+2. Open **设置 → 触发方式** (Settings → Triggers) and allow Accessibility access for global input. Pick a side button, the middle button or a keyboard shortcut.
+3. Select a file in Finder, open Flick and try **复制路径**. To explore without executing anything, choose **预览面板** in settings.
 
-Install Xcode with Swift 6 support and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The Xcode project is generated locally.
+The current build is ad-hoc signed and has not been notarized by Apple. macOS may block it. You can also [build from source](docs/guide.md).
 
-```sh
-git clone https://github.com/Oarlight/flick.git
-cd flick
-./scripts/build-app.sh
-open build/Flick.app
-```
+## A few tricks
 
-The default build uses ad-hoc signing. Set `QUICKPAD_SIGN_IDENTITY` to your own signing identity for a stable local signature. macOS may require renewed permissions after a rebuild. The optional `./scripts/install.sh --built` backs up and replaces an existing installation under `/Applications` and launches Flick. Quit any test copy first.
+- **Copy text from a picture.** Choose **OCR 识字** and draw a rectangle. Flick copies the recognized text to your clipboard. This requires screen recording permission.
+- **Find a missing action.** Press Space in the panel and type `jt` for 截图 (screenshot). Hold Option in the grid to reveal position keys.
+- **Combine steps.** Follow OCR with an Open URL step and insert `{result}` into a search URL. Running this action sends the recognized text to that site.
 
-## Permissions and trust
+Flick is built with SwiftUI and AppKit. Your configuration stays on your Mac. [Read about permissions and script safety](docs/guide.md).
 
-- Screen capture is used for OCR and QR scanning. Finder integration and AppleScript may need Automation access.
-- Settings and actions are stored as plain text in `~/Library/Application Support/QuickPad/config.json`. The old folder name and bundle ID are retained for compatibility. Keep secrets out of this file.
-- Review actions before importing them. Scripts run as your user. Website actions can transmit selected text or other variables to their destination.
-- **External action links require confirmation every time.** Both `flick://run?name=…` and `quickpad://run?name=…` require one unique action name. Review the action and its step types before choosing **仅运行一次** (Run once). Cancel is the default. Links to `flick://panel`, `flick://search` and `flick://settings` open the interface directly.
+## Help shape Flick
 
-## Test
-
-Run in an unlocked graphical session so window-focus tests can activate the app.
-
-```sh
-xcodegen generate
-TEST_RUNNER_QUICKPAD_SNAPSHOT_DIR="$PWD/build/screens" \
-  xcodebuild -project QuickPad.xcodeproj -scheme QuickPad -destination 'platform=macOS,arch=arm64' test
-```
+Which app deserves its own grid? [Share your layout or report a bug](https://github.com/Oarlight/flick/issues). For bugs, include your macOS version, trigger and steps to reproduce. Please redact private details from screenshots.
