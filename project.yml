@@ -1,0 +1,69 @@
+name: QuickPad
+options:
+  bundleIdPrefix: com.nidhogg
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  QuickPad:
+    productName: Flick
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Resources/AppIcon.icns
+        buildPhase: resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Flick
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "11"
+        CFBundleIconFile: AppIcon
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleLocalizations: [zh-Hans]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.nidhogg.quickpad
+            CFBundleURLSchemes: [flick, quickpad]
+        NSAppleEventsUsageDescription: "Flick 需要读取访达当前文件夹 / 选中文件，以及运行你配置的 AppleScript 动作。"
+        NSHumanReadableCopyright: "Flick · 原生 macOS 快捷动作面板"
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        LSUIElement: true
+        NSHighResolutionCapable: true
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_NAME: Flick
+        PRODUCT_BUNDLE_IDENTIFIER: com.nidhogg.quickpad
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+
+  QuickPadTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: QuickPad
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nidhogg.quickpad.tests
+        GENERATE_INFOPLIST_FILE: YES

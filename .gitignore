@@ -1,0 +1,16 @@
+.DS_Store
+build/
+QuickPad.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.xcresult/
