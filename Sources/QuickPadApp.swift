@@ -80,13 +80,20 @@ final class QuickPadAppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate
             case "search": showSearch()
             case "settings": settings.show()
             case "run":
-                let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
-                    .queryItems?.first { $0.name == "name" }?.value
-                if let action = store.config.allActions.first(where: { $0.title == name }) {
-                    runner.run(action)
-                } else {
-                    HUDToastController.shared.show(icon: "questionmark.circle", message: "没有名为「\(name ?? "")」的动作")
+                guard NSApp.modalWindow == nil else { return }
+                guard let action = ExternalActionRequest.resolve(url, actions: store.config.allActions) else {
+                    HUDToastController.shared.show(icon: "questionmark.circle", message: "链接无效、动作不存在或有重名，请在面板中选择")
+                    return
                 }
+                let context = RunContext(targetApp: FrontAppTracker.shared.targetApp)
+                if panel.isVisible { panel.dismiss() }
+                input.suspendHotkeys(true)
+                defer { input.suspendHotkeys(false) }
+                NSApp.activate()
+                guard ExternalActionRequest.authorize(action, present: { $0.runModal() }),
+                      ExternalActionRequest.resolve(url, actions: store.config.allActions) == action else { return }
+                runner.run(action, context: context)
+                return
             default:
                 logger.warning("Unknown Flick URL host")
             }

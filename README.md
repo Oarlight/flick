@@ -35,7 +35,7 @@ The default build uses ad-hoc signing. Set `QUICKPAD_SIGN_IDENTITY` to your own 
 - Screen capture is used for OCR and QR scanning. Finder integration and AppleScript may need Automation access.
 - Settings and actions are stored as plain text in `~/Library/Application Support/QuickPad/config.json`. The old folder name and bundle ID are retained for compatibility. Keep secrets out of this file.
 - Review actions before importing them. Scripts run as your user. Website actions can transmit selected text or other variables to their destination.
-- **External links can invoke existing actions without an in-app confirmation.** Only open trusted `flick://` and `quickpad://` links. The `run?name=…` route executes the first matching action, including script steps. Other routes include `flick://panel`, `flick://search` and `flick://settings`.
+- **External action links require confirmation every time.** Both `flick://run?name=…` and `quickpad://run?name=…` require one unique action name. Review the action and its step types before choosing **仅运行一次** (Run once). Cancel is the default. Links to `flick://panel`, `flick://search` and `flick://settings` open the interface directly.
 
 ## Test
 
