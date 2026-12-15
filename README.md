@@ -21,9 +21,9 @@
 
 ## One button, different jobs
 
-Copy a paragraph from a web page. In your chat app, press your mouse’s side button and choose **Paste as Plain Text** (无格式粘贴). The words land in the conversation without the original fonts or colors.
+Copy a paragraph from a web page. In your chat app, press your mouse’s side button and choose **Paste as Plain Text**. The words land in the conversation without the original fonts or colors.
 
-Now select a file in Finder and press the same button. **Copy Path** (复制路径) is right there. So is **Open in Terminal** (终端打开) for the current folder.
+Now select a file in Finder and press the same button. **Copy Path** is right there. So is **Open in Terminal** for the current folder.
 
 Keep everyday actions in the top grid. Give each app its own lower grid, or let it use the shared one. Drag actions where you want them and leave gaps wherever you like.
 
@@ -32,15 +32,15 @@ Keep everyday actions in the top grid. Give each app its own lower grid, or let 
 **Apple silicon · macOS 14 or later · Simplified Chinese interface**
 
 1. [Download the ZIP](https://github.com/Oarlight/flick/releases/latest), unzip it and move Flick to Applications. Launch it and look for the lightning bolt in the menu bar.
-2. Open **设置 → 触发方式** (Settings → Triggers) and allow Accessibility access for global input. Pick a side button, the middle button or a keyboard shortcut.
-3. Select a file in Finder, open Flick and try **复制路径**. To explore without executing anything, choose **预览面板** in settings.
+2. Open **Settings → Triggers** and allow Accessibility access for global input. Pick a side button, the middle button or a keyboard shortcut.
+3. Select a file in Finder, open Flick and try **Copy Path**. To explore without executing anything, choose **Preview Panel** in settings.
 
 The current build is ad-hoc signed and has not been notarized by Apple. macOS may block it. You can also [build from source](docs/guide.md).
 
 ## A few tricks
 
-- **Copy text from a picture.** Choose **OCR 识字** and draw a rectangle. Flick copies the recognized text to your clipboard. This requires screen recording permission.
-- **Find a missing action.** Press Space in the panel and type `jt` for 截图 (screenshot). Hold Option in the grid to reveal position keys.
+- **Copy text from a picture.** Choose **OCR** and drag to select the text. Flick copies the recognized text to your clipboard. This requires screen recording permission.
+- **Find a missing action.** Press Space in the panel and type `ocr` to find the text recognition action. Hold Option in the grid to reveal position keys.
 - **Combine steps.** Follow OCR with an Open URL step and insert `{result}` into a search URL. Running this action sends the recognized text to that site.
 
 Flick is built with SwiftUI and AppKit. Your configuration stays on your Mac. [Read about permissions and script safety](docs/guide.md).
