@@ -48,3 +48,5 @@ Flick is built with SwiftUI and AppKit. Your configuration stays on your Mac. [R
 ## Help shape Flick
 
 Which app deserves its own grid? [Share your layout or report a bug](https://github.com/Oarlight/flick/issues). For bugs, include your macOS version, trigger and steps to reproduce. Please redact private details from screenshots.
+
+Thanks to the [LINUX DO](https://linux.do) community for its support and feedback.
