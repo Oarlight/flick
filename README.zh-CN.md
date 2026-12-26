@@ -47,4 +47,6 @@ Flick 用 SwiftUI 和 AppKit 构建，配置保存在本机。[查看权限、�
 
 你在哪个 App 里最常打开 Flick？[分享你的动作布局或报告问题](https://github.com/Oarlight/flick/issues)。反馈问题时，请附上 macOS 版本、触发方式和复现步骤，记得遮住截图里的私人信息。
 
+本项目与 getflick.dev 的同名商业软件无关。
+
 感谢 [LINUX DO](https://linux.do) 社区的支持与反馈。
